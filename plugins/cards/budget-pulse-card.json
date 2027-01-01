@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "budget-pulse-card",
+  "kind": "card",
+  "name": "Budget Pulse",
+  "version": "1.0.0",
+  "minAppVersionCode": 6,
+  "spaceScope": "personal",
+  "metadata": {
+    "author": "Mohammad Zamiruddin (codezmr)",
+    "summary": "Track daily spending, monthly budget progress, and system health across two crisp horizontal pages.",
+    "description": "Reads exclusively from ZMRIX's on-device Expenses and System stores with zero cloud sync. Designed to keep your budget visible without opening a spreadsheet.",
+    "tags": ["card", "expenses", "budget", "offline"],
+    "preview": "previews/budget-pulse-card.svg",
+    "license": "ZMRIX-Official-1.0",
+    "homepage": "https://codezmr.github.io/zmrix-store/",
+    "createdAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "featured": false,
+    "priority": 75
+  },
+  "liteMode": {
+    "compatible": true,
+    "disableBlur": true,
+    "disableMotion": true,
+    "reducePolling": true,
+    "maxRefreshSeconds": 600
+  },
+  "card": {
+    "slotTitle": "Budget",
+    "icon": "account_balance_wallet",
+    "preferredHeight": "compact",
+    "pages": [
+      {
+        "id": "spend",
+        "title": "Spend",
+        "icon": "payments",
+        "blocks": [
+          {
+            "id": "spend_stats",
+            "type": "stat_row",
+            "items": [
+              {
+                "label": "Today",
+                "binding": {
+                  "source": "expenses.todayTotal",
+                  "fallback": "₹0"
+                },
+                "tone": "default"
+              },
+              {
+                "label": "This Month",
+                "binding": {
+                  "source": "expenses.monthTotal",
+                  "fallback": "₹0"
+                },
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "id": "budget_bar",
+            "type": "progress",
+            "title": "Monthly Budget Used",
+            "binding": {
+              "source": "expenses.budgetPercent",
+              "fallback": "0"
+            },
+            "tone": "accent"
+          },
+          {
+            "id": "open_expenses",
+            "type": "action_button",
+            "title": "Open Expenses Panel",
+            "icon": "open_in_new",
+            "action": {
+              "type": "open_panel",
+              "target": "expenses",
+              "label": "Log Expense"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-pulse",
+        "title": "Device",
+        "icon": "memory",
+        "blocks": [
+          {
+            "id": "sys_row",
+            "type": "stat_row",
+            "items": [
+              {
+                "label": "RAM",
+                "binding": {
+                  "source": "device.ramUsedPercent",
+                  "fallback": "--%"
+                }
+              },
+              {
+                "label": "Free",
+                "binding": {
+                  "source": "device.storageFreeGb",
+                  "fallback": "-- GB"
+                }
+              },
+              {
+                "label": "Net",
+                "binding": {
+                  "source": "device.networkType",
+                  "fallback": "Offline"
+                }
+              }
+            ]
+          },
+          {
+            "id": "open_system",
+            "type": "action_button",
+            "title": "System Monitor",
+            "icon": "speed",
+            "action": {
+              "type": "open_panel",
+              "target": "system"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

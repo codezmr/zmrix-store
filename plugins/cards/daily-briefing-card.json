@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "id": "daily-briefing-card",
+  "kind": "card",
+  "name": "Daily Briefing",
+  "version": "1.0.0",
+  "minAppVersionCode": 6,
+  "spaceScope": "both",
+  "metadata": {
+    "author": "Mohammad Zamiruddin (codezmr)",
+    "summary": "A calm 3-page Essentials Deck card combining your greeting, pending tasks, latest note, and daily quote.",
+    "description": "Designed as the top anchor of your 2D Infinite Essentials Deck. Swipe horizontally across Briefing, Tasks & Notes, and Reflection without leaving the home screen.",
+    "tags": ["card", "briefing", "tasks", "quote"],
+    "preview": "previews/daily-briefing-card.svg",
+    "license": "ZMRIX-Official-1.0",
+    "homepage": "https://codezmr.github.io/zmrix-store/",
+    "createdAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "featured": true,
+    "priority": 95
+  },
+  "liteMode": {
+    "compatible": true,
+    "disableBlur": true,
+    "disableMotion": true,
+    "reducePolling": true,
+    "maxRefreshSeconds": 300
+  },
+  "card": {
+    "slotTitle": "Briefing",
+    "icon": "today",
+    "preferredHeight": "standard",
+    "pages": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "icon": "wb_sunny",
+        "blocks": [
+          {
+            "id": "greeting",
+            "type": "header",
+            "title": "Today",
+            "binding": {
+              "source": "time.greeting",
+              "fallback": "Welcome back"
+            }
+          },
+          {
+            "id": "date_and_space",
+            "type": "stat_row",
+            "items": [
+              {
+                "label": "Date",
+                "binding": {
+                  "source": "time.dateLabel",
+                  "fallback": "Today"
+                },
+                "tone": "default"
+              },
+              {
+                "label": "Space",
+                "binding": {
+                  "source": "space.activeName",
+                  "fallback": "Personal"
+                },
+                "tone": "accent"
+              },
+              {
+                "label": "Battery",
+                "binding": {
+                  "source": "device.batteryPercent",
+                  "fallback": "--%"
+                },
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "id": "quick_actions",
+            "type": "chip_row",
+            "items": [
+              {
+                "label": "Tasks",
+                "icon": "check_circle",
+                "action": {
+                  "type": "open_panel",
+                  "target": "tasks"
+                }
+              },
+              {
+                "label": "Notes",
+                "icon": "sticky_note_2",
+                "action": {
+                  "type": "open_panel",
+                  "target": "notes"
+                }
+              },
+              {
+                "label": "Switch Space",
+                "icon": "swap_horiz",
+                "action": {
+                  "type": "switch_space"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tasks-notes",
+        "title": "Focus",
+        "icon": "checklist",
+        "blocks": [
+          {
+            "id": "pending_tasks",
+            "type": "stat",
+            "title": "Pending Tasks",
+            "binding": {
+              "source": "tasks.pendingCount",
+              "fallback": "0"
+            },
+            "tone": "accent",
+            "action": {
+              "type": "open_panel",
+              "target": "tasks"
+            }
+          },
+          {
+            "id": "top_task_list",
+            "type": "list",
+            "title": "Up Next",
+            "maxItems": 3,
+            "binding": {
+              "source": "tasks.topItems",
+              "fallback": "No pending tasks"
+            }
+          },
+          {
+            "id": "latest_note",
+            "type": "text",
+            "title": "Latest Note",
+            "binding": {
+              "source": "notes.latestSnippet",
+              "fallback": "Tap to jot a quick note."
+            },
+            "action": {
+              "type": "open_panel",
+              "target": "notes"
+            }
+          }
+        ]
+      },
+      {
+        "id": "reflection",
+        "title": "Calm",
+        "icon": "format_quote",
+        "blocks": [
+          {
+            "id": "daily_quote",
+            "type": "quote_box",
+            "title": "Daily Quote",
+            "binding": {
+              "source": "quote.daily",
+              "fallback": "Simplicity is about subtracting the obvious and adding the meaningful."
+            },
+            "action": {
+              "type": "open_panel",
+              "target": "quote"
+            }
+          },
+          {
+            "id": "daily_word",
+            "type": "text",
+            "title": "Word of the Day",
+            "binding": {
+              "source": "word.daily",
+              "fallback": "Equanimity — calm steadiness under pressure."
+            },
+            "action": {
+              "type": "open_panel",
+              "target": "word"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

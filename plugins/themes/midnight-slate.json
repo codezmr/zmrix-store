@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "midnight-slate",
+  "kind": "theme",
+  "name": "Midnight Slate",
+  "version": "1.0.0",
+  "minAppVersionCode": 6,
+  "spaceScope": "both",
+  "metadata": {
+    "author": "Mohammad Zamiruddin (codezmr)",
+    "summary": "Calm blue-slate dark theme with crisp borders and balanced Personal vermilion and Work cobalt accents.",
+    "description": "Designed for late-evening desktop-style focus on OLED and LCD screens. Pairs deep slate surfaces with low-glare neutral text and subtle translucent dock glass that collapses cleanly in Lite Mode.",
+    "tags": ["dark", "slate", "calm", "official"],
+    "preview": "previews/midnight-slate.svg",
+    "license": "ZMRIX-Official-1.0",
+    "homepage": "https://codezmr.github.io/zmrix-store/",
+    "createdAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "featured": true,
+    "priority": 100
+  },
+  "liteMode": {
+    "compatible": true,
+    "disableBlur": true,
+    "disableMotion": true,
+    "reducePolling": true
+  },
+  "theme": {
+    "baseMode": "OBSIDIAN",
+    "tokens": {
+      "isDark": true,
+      "activeAccent": "#FF5A36",
+      "activeAccentSoft": "#2E1C1A",
+      "personalAccent": "#FF5A36",
+      "workAccent": "#3B82F6",
+      "subtleCardFill": "#141A24CC",
+      "subtleBorder": "#2A3446",
+      "glassDockFill": "#111620D9",
+      "scrim": "#05070BCC",
+      "textPrimary": "#E9EEF6",
+      "textSecondary": "#94A3B8",
+      "cornerRadiusScale": 1.0
+    },
+    "material3": {
+      "primary": "#FF5A36",
+      "secondary": "#3B82F6",
+      "background": "#0B0F17",
+      "surface": "#121824",
+      "surfaceVariant": "#1A2232",
+      "onBackground": "#E9EEF6",
+      "onSurface": "#E9EEF6",
+      "onSurfaceVariant": "#94A3B8",
+      "outline": "#2A3446",
+      "error": "#F87171"
+    },
+    "effects": {
+      "cardElevationDp": 2,
+      "dockBlurDp": 18,
+      "borderWidthDp": 1,
+      "accentGlow": false
+    }
+  }
+}

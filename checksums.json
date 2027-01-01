@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "storeId": "codezmr/zmrix-store",
+  "generatedAt": "2027-01-01T02:17:25Z",
+  "algorithm": "sha256",
+  "files": {
+    "catalog.json": {
+      "sha256": "aa5b7b1c85027003bf507dd6648f7a7f968437204206ed8031a431444bfe0aba",
+      "sizeBytes": 8519
+    },
+    "plugins/cards/budget-pulse-card.json": {
+      "sha256": "c12eaec7d92a6fddf6b5032b9e61bf556e76b29417e3ae31ea7558b01f5225ab",
+      "sizeBytes": 3591
+    },
+    "plugins/cards/daily-briefing-card.json": {
+      "sha256": "b2fd8f89376873fd739b6be78be7f0b9d5ffc357c01284b8ba5ca2a0c54a2cdd",
+      "sizeBytes": 5187
+    },
+    "plugins/panels/focus-cockpit-panel.json": {
+      "sha256": "f6c867a67b46a4d831fc3f810f7f68723eec759c48f01f1e406b51c8347066df",
+      "sizeBytes": 4164
+    },
+    "plugins/panels/quick-desk-panel.json": {
+      "sha256": "75114f935ee795d0beefd8884ab3b752c0a5f56219cc8e0af65933f11464ea5e",
+      "sizeBytes": 3299
+    },
+    "plugins/themes/cyber-emerald.json": {
+      "sha256": "200269c73e1f6827bd6f908de60d11fb9f351ca3cca9bd0436515354530c90c8",
+      "sizeBytes": 1885
+    },
+    "plugins/themes/midnight-slate.json": {
+      "sha256": "c256b950947e3686cee33bba53d00e1e4721dd98ebdd9da555e68cbaa4d0668f",
+      "sizeBytes": 1912
+    },
+    "plugins/themes/warm-sand-paper.json": {
+      "sha256": "17a070ebb04b94cf9a0f0b9d9744eb966bc5279e300147f62bc01a8390bff4ef",
+      "sizeBytes": 1860
+    },
+    "previews/budget-pulse-card.svg": {
+      "sha256": "8d23448ac9ff730f2ae99b7cf8d84f776ed80ce1f04562d2754d39da9627de61",
+      "sizeBytes": 1485
+    },
+    "previews/cyber-emerald.svg": {
+      "sha256": "90436a1feeb596cb2ff6955783a2df4a5d4ec79ca9928d817e46b6a4e435225f",
+      "sizeBytes": 1917
+    },
+    "previews/daily-briefing-card.svg": {
+      "sha256": "9df101de26283f06daccae8cfd718ed7f3b4a6a442c71534840f11efefb6ff02",
+      "sizeBytes": 1921
+    },
+    "previews/focus-cockpit-panel.svg": {
+      "sha256": "780cf5605cf54e176da8ec85b6b524e134d13968339fd76e48d40feb229fd945",
+      "sizeBytes": 1828
+    },
+    "previews/midnight-slate.svg": {
+      "sha256": "11258a7e91ed4792ca748d2718ab0d7f39ffd9db79713b3171ea29bb08003c38",
+      "sizeBytes": 1817
+    },
+    "previews/quick-desk-panel.svg": {
+      "sha256": "f0f33a1dd2c0d9179da15156c2cac221b9eed1cdb59d0cb8913ca1adab1fab8f",
+      "sizeBytes": 1929
+    },
+    "previews/warm-sand-paper.svg": {
+      "sha256": "ba5c7be649d7a6a836b1f2097e1b7e9367f00781ab9ee5fd1e5c766752385fb2",
+      "sizeBytes": 1818
+    }
+  }
+}

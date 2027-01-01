@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZMRIX Official Store</title>
+  <meta name="description" content="Official read-only declarative blueprint catalog for ZMRIX Launcher — Themes, Essentials Deck Cards, and Floating Workspace Panels." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121824;
+      --surface-alt: #1a2232;
+      --border: #2a3446;
+      --text: #e9eef6;
+      --muted: #94a3b8;
+      --personal: #ff5a36;
+      --work: #3b82f6;
+      --ok: #10b981;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: var(--work); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .dot-pair { display: flex; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 99px; }
+    .dot.p { background: var(--personal); }
+    .dot.w { background: var(--work); }
+    h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.88rem; }
+    .pill-link {
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      color: var(--text);
+    }
+    .controls {
+      margin: 24px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--personal);
+    }
+    input[type="search"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 220px;
+      font-size: 0.9rem;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: block;
+    }
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { margin: 0; font-size: 1.02rem; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .badge.theme { color: var(--personal); border-color: rgba(255, 90, 54, 0.4); }
+    .badge.card { color: var(--ok); border-color: rgba(16, 185, 129, 0.4); }
+    .badge.panel { color: var(--work); border-color: rgba(59, 130, 246, 0.4); }
+    .summary { margin: 0; font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .details {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      word-break: break-all;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.82rem;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      padding: 32px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="dot-pair" aria-hidden="true">
+          <span class="dot p"></span>
+          <span class="dot w"></span>
+        </div>
+        <div>
+          <h1>ZMRIX Official Store</h1>
+          <p class="subtitle">Pure declarative JSON blueprints for Themes, Essentials Deck Cards &amp; Floating Panels</p>
+        </div>
+      </div>
+      <nav class="links">
+        <a class="pill-link" href="catalog.json">catalog.json</a>
+        <a class="pill-link" href="checksums.json">checksums.json</a>
+        <a class="pill-link" href="SECURITY.md">SECURITY.md</a>
+        <a class="pill-link" href="docs/AUTHORING_GUIDE.md">Authoring Guide</a>
+      </nav>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="Filter blueprints by category">
+        <button class="tab active" data-filter="all" type="button">All</button>
+        <button class="tab" data-filter="theme" type="button">Themes</button>
+        <button class="tab" data-filter="card" type="button">Cards</button>
+        <button class="tab" data-filter="panel" type="button">Panels</button>
+      </div>
+      <input id="search" type="search" placeholder="Search blueprints or tags..." aria-label="Search blueprints" />
+    </div>
+
+    <div class="meta-bar" id="metaBar">Loading catalog.json…</div>
+    <main class="grid" id="grid"></main>
+
+    <footer>
+      <span>Publisher: <strong>codezmr</strong> · Zero accounts · Zero ads · Zero tracking</span>
+      <span>GitHub Pages static store · SHA-256 verified</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const grid = document.getElementById('grid');
+      const metaBar = document.getElementById('metaBar');
+      const searchInput = document.getElementById('search');
+      const tabs = Array.from(document.querySelectorAll('.tab'));
+
+      let items = [];
+      let filter = 'all';
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const visible = items.filter(function (item) {
+          if (filter !== 'all' && item.kind !== filter) return false;
+          if (!q) return true;
+          const haystack = [item.id, item.name, item.summary, (item.tags || []).join(' ')].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (!visible.length) {
+          grid.innerHTML = '<div class="empty">No matching blueprints found.</div>';
+          return;
+        }
+
+        grid.innerHTML = visible.map(function (item) {
+          const preview = item.preview
+            ? '<img class="preview" src="' + escapeHtml(item.preview) + '" alt="' + escapeHtml(item.name) + ' preview" loading="lazy" />'
+            : '';
+          const shortHash = (item.sha256 || '').slice(0, 16) + '…';
+          const extra = item.baseMode
+            ? item.baseMode
+            : item.pageCount
+              ? item.pageCount + ' pages'
+              : item.sectionCount
+                ? item.sectionCount + ' sections'
+                : '';
+          return (
+            '<article class="card">' +
+              preview +
+              '<div class="card-body">' +
+                '<div class="card-top">' +
+                  '<h2 class="card-title">' + escapeHtml(item.name) + '</h2>' +
+                  '<span class="badge ' + escapeHtml(item.kind) + '">' + escapeHtml(item.kind) + '</span>' +
+                '</div>' +
+                '<p class="summary">' + escapeHtml(item.summary) + '</p>' +
+                '<div class="details">' +
+                  'v' + escapeHtml(item.version) + ' · minApp v' + escapeHtml(item.minAppVersionCode) +
+                  (extra ? ' · ' + escapeHtml(extra) : '') +
+                  ' · ' + escapeHtml(item.sizeBytes) + ' B<br/>' +
+                  'sha256: ' + escapeHtml(shortHash) +
+                '</div>' +
+                '<div class="card-footer">' +
+                  '<span>' + (item.featured ? '★ Featured · ' : '') + 'Lite Mode ✓</span>' +
+                  '<a href="' + escapeHtml(item.path) + '">View JSON →</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+          filter = tab.dataset.filter;
+          render();
+        });
+      });
+      searchInput.addEventListener('input', render);
+
+      fetch('catalog.json', { cache: 'no-cache' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (catalog) {
+          items = catalog.items || [];
+          const c = catalog.counts || { total: items.length, themes: 0, cards: 0, panels: 0 };
+          metaBar.textContent =
+            c.total + ' blueprints (' + c.themes + ' themes, ' + c.cards + ' cards, ' + c.panels + ' panels) · ' +
+            'Updated ' + (catalog.generatedAt || 'recently') +
+            (catalog.appRelease ? ' · Latest app: ' + catalog.appRelease.latestVersionName + ' (code ' + catalog.appRelease.latestVersionCode + ')' : '');
+          render();
+        })
+        .catch(function (err) {
+          metaBar.textContent = 'Could not load catalog.json (' + err.message + '). Run python3 scripts/build_catalog.py first.';
+          grid.innerHTML = '<div class="empty">Catalog unavailable offline. Open via GitHub Pages or a local static server.</div>';
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+name: Validate, Build & Deploy ZMRIX Store
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Reject forbidden executable/binary files
+        run: |
+          python3 -c '
+          from pathlib import Path
+          import sys
+          forbidden = {".apk", ".aab", ".aar", ".dex", ".jar", ".so", ".js", ".mjs", ".cjs", ".ts", ".sh", ".bash", ".py", ".exe", ".bat", ".ps1", ".wasm"}
+          allowed = {Path("scripts/build_catalog.py").resolve()}
+          bad = []
+          for p in Path(".").rglob("*"):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              if p.resolve() in allowed:
+                  continue
+              if p.suffix.lower() in forbidden:
+                  bad.append(str(p))
+          if bad:
+              print("Forbidden files detected:", *bad, sep="\n  - ", file=sys.stderr)
+              sys.exit(1)
+          print("No forbidden files found.")
+          '
+
+      - name: Validate blueprints and build catalog.json + checksums.json
+        run: |
+          mkdir -p _site
+          python3 scripts/build_catalog.py --out-dir _site
+
+      - name: Stage static store site for GitHub Pages
+        run: |
+          cp index.html _site/index.html
+          cp -r schema _site/schema
+          cp -r plugins _site/plugins
+          cp -r previews _site/previews
+          cp -r config _site/config
+          cp -r docs _site/docs
+          cp SECURITY.md README.md _site/
+          touch _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

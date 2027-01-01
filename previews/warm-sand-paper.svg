@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <rect width="640" height="400" rx="20" fill="#F3EDE2"/>
+  <rect x="28" y="28" width="584" height="52" rx="14" fill="#FAF6EF" stroke="#D2C7B4"/>
+  <circle cx="56" cy="54" r="8" fill="#D1492F"/>
+  <circle cx="80" cy="54" r="8" fill="#2557B8"/>
+  <text x="108" y="60" fill="#211E1A" font-family="system-ui,sans-serif" font-size="18" font-weight="600">Warm Sand Paper</text>
+  <rect x="28" y="100" width="282" height="196" rx="16" fill="#FAF6EF" stroke="#DDD3C2"/>
+  <rect x="48" y="124" width="126" height="14" rx="7" fill="#211E1A"/>
+  <rect x="48" y="150" width="220" height="10" rx="5" fill="#62594E" opacity="0.6"/>
+  <rect x="48" y="172" width="180" height="10" rx="5" fill="#62594E" opacity="0.4"/>
+  <rect x="48" y="212" width="108" height="36" rx="10" fill="#F5DDD6" stroke="#D1492F"/>
+  <text x="72" y="235" fill="#D1492F" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Personal</text>
+  <rect x="330" y="100" width="282" height="196" rx="16" fill="#EAE2D3" stroke="#D2C7B4"/>
+  <rect x="350" y="124" width="140" height="14" rx="7" fill="#211E1A"/>
+  <rect x="350" y="150" width="210" height="10" rx="5" fill="#62594E" opacity="0.6"/>
+  <rect x="350" y="212" width="108" height="36" rx="10" fill="#DCE5F7" stroke="#2557B8"/>
+  <text x="386" y="235" fill="#2557B8" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Work</text>
+  <rect x="140" y="320" width="360" height="52" rx="26" fill="#F2ECE1" stroke="#D2C7B4"/>
+  <circle cx="210" cy="346" r="12" fill="#D2C7B4"/>
+  <circle cx="270" cy="346" r="12" fill="#D1492F"/>
+  <circle cx="330" cy="346" r="12" fill="#2557B8"/>
+  <circle cx="390" cy="346" r="12" fill="#D2C7B4"/>
+  <circle cx="430" cy="346" r="12" fill="#D2C7B4"/>
+</svg>

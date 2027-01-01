@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codezmr.github.io/zmrix-store/schema/theme.schema.json",
+  "title": "ZMRIX Theme Blueprint (v1)",
+  "description": "Declarative token schema mapping directly onto ZMRIX MonolithTokens and Material 3 color slots.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "kind",
+    "name",
+    "version",
+    "minAppVersionCode",
+    "metadata",
+    "liteMode",
+    "theme"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "blueprint-common.schema.json#/$defs/pluginId"
+    },
+    "kind": {
+      "const": "theme"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 48
+    },
+    "version": {
+      "$ref": "blueprint-common.schema.json#/$defs/semver"
+    },
+    "minAppVersionCode": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "spaceScope": {
+      "$ref": "blueprint-common.schema.json#/$defs/spaceScope"
+    },
+    "metadata": {
+      "$ref": "blueprint-common.schema.json#/$defs/metadata"
+    },
+    "liteMode": {
+      "$ref": "blueprint-common.schema.json#/$defs/liteModePolicy"
+    },
+    "theme": {
+      "type": "object",
+      "required": ["baseMode", "tokens", "material3"],
+      "additionalProperties": false,
+      "properties": {
+        "baseMode": {
+          "$ref": "blueprint-common.schema.json#/$defs/themeModePreset"
+        },
+        "tokens": {
+          "type": "object",
+          "required": [
+            "isDark",
+            "activeAccent",
+            "activeAccentSoft",
+            "personalAccent",
+            "workAccent",
+            "subtleCardFill",
+            "subtleBorder",
+            "glassDockFill",
+            "scrim",
+            "textPrimary",
+            "textSecondary",
+            "cornerRadiusScale"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "isDark": { "type": "boolean" },
+            "activeAccent": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "activeAccentSoft": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "personalAccent": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "workAccent": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "subtleCardFill": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "subtleBorder": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "glassDockFill": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "scrim": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "textPrimary": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "textSecondary": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "cornerRadiusScale": {
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 1.6,
+              "description": "Multiplier applied to ZMRIX corner radii (1.0 = default)."
+            }
+          }
+        },
+        "material3": {
+          "type": "object",
+          "required": [
+            "primary",
+            "secondary",
+            "background",
+            "surface",
+            "surfaceVariant",
+            "onBackground",
+            "onSurface",
+            "onSurfaceVariant",
+            "outline",
+            "error"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "primary": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "secondary": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "background": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "surface": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "surfaceVariant": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "onBackground": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "onSurface": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "onSurfaceVariant": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "outline": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
+            "error": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" }
+          }
+        },
+        "effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cardElevationDp": { "type": "number", "minimum": 0, "maximum": 12 },
+            "dockBlurDp": { "type": "number", "minimum": 0, "maximum": 32 },
+            "borderWidthDp": { "type": "number", "minimum": 0, "maximum": 2 },
+            "accentGlow": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

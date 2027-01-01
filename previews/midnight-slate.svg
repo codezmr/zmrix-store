@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <rect width="640" height="400" rx="20" fill="#0B0F17"/>
+  <rect x="28" y="28" width="584" height="52" rx="14" fill="#121824" stroke="#2A3446"/>
+  <circle cx="56" cy="54" r="8" fill="#FF5A36"/>
+  <circle cx="80" cy="54" r="8" fill="#3B82F6"/>
+  <text x="108" y="60" fill="#E9EEF6" font-family="system-ui,sans-serif" font-size="18" font-weight="600">Midnight Slate</text>
+  <rect x="28" y="100" width="282" height="196" rx="16" fill="#141A24" stroke="#2A3446"/>
+  <rect x="48" y="124" width="120" height="14" rx="7" fill="#E9EEF6"/>
+  <rect x="48" y="150" width="220" height="10" rx="5" fill="#94A3B8" opacity="0.6"/>
+  <rect x="48" y="172" width="180" height="10" rx="5" fill="#94A3B8" opacity="0.4"/>
+  <rect x="48" y="212" width="108" height="36" rx="10" fill="#2E1C1A" stroke="#FF5A36"/>
+  <text x="72" y="235" fill="#FF5A36" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Personal</text>
+  <rect x="330" y="100" width="282" height="196" rx="16" fill="#1A2232" stroke="#2A3446"/>
+  <rect x="350" y="124" width="140" height="14" rx="7" fill="#E9EEF6"/>
+  <rect x="350" y="150" width="210" height="10" rx="5" fill="#94A3B8" opacity="0.6"/>
+  <rect x="350" y="212" width="108" height="36" rx="10" fill="#111F38" stroke="#3B82F6"/>
+  <text x="386" y="235" fill="#3B82F6" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Work</text>
+  <rect x="140" y="320" width="360" height="52" rx="26" fill="#111620" stroke="#2A3446"/>
+  <circle cx="210" cy="346" r="12" fill="#2A3446"/>
+  <circle cx="270" cy="346" r="12" fill="#FF5A36"/>
+  <circle cx="330" cy="346" r="12" fill="#3B82F6"/>
+  <circle cx="390" cy="346" r="12" fill="#2A3446"/>
+  <circle cx="430" cy="346" r="12" fill="#2A3446"/>
+</svg>

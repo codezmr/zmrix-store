@@ -1,0 +1,12 @@
+{
+  "latestVersionCode": 6,
+  "latestVersionName": "v2.2",
+  "releaseUrl": "https://github.com/codezmr/zmrix-store/releases",
+  "changelog": [
+    "Official ZMRIX Store blueprint schema v1 support",
+    "Personal & Work space accent presets and MonolithTokens compatibility",
+    "2D Infinite Essentials Deck cards and tileable Floating Workspace Panels",
+    "Automatic Lite Mode degradation and SHA-256 verification"
+  ],
+  "mandatory": false
+}

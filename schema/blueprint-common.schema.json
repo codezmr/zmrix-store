@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codezmr.github.io/zmrix-store/schema/blueprint-common.schema.json",
+  "title": "ZMRIX Blueprint Common Definitions (v1)",
+  "description": "Shared declarative schema definitions for all official ZMRIX Launcher themes, Essentials Deck cards, and Floating Workspace Panels.",
+  "type": "object",
+  "$defs": {
+    "pluginId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 3,
+      "maxLength": 64,
+      "description": "Stable kebab-case identifier matching the blueprint filename (without .json)."
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+      "description": "Strict semantic version (MAJOR.MINOR.PATCH)."
+    },
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
+      "description": "sRGB hex color (#RRGGBB or #AARRGGBB)."
+    },
+    "httpsUrl": {
+      "type": "string",
+      "pattern": "^https://[A-Za-z0-9.-]+(?::\\d+)?(?:/[^\\s]*)?$",
+      "maxLength": 512,
+      "description": "Strict HTTPS-only URL. Plain HTTP, javascript:, data:, and file: URIs are rejected."
+    },
+    "relativeAssetPath": {
+      "type": "string",
+      "pattern": "^previews/[a-z0-9][a-z0-9._/-]*\\.(?:svg|webp|png)$",
+      "maxLength": 160,
+      "description": "Relative preview image path inside the store repository."
+    },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "ISO 8601 calendar date (YYYY-MM-DD)."
+    },
+    "spaceScope": {
+      "type": "string",
+      "enum": ["both", "personal", "work"],
+      "description": "Which ZMRIX workspace(s) this blueprint targets."
+    },
+    "themeModePreset": {
+      "type": "string",
+      "enum": ["OBSIDIAN", "AMOLED", "TERMINAL", "PAPER", "NORDIC", "SYSTEM"]
+    },
+    "aiPanelType": {
+      "type": "string",
+      "enum": [
+        "quote",
+        "word",
+        "clipboard",
+        "notes",
+        "tasks",
+        "system",
+        "expenses",
+        "wallpapers",
+        "drawer",
+        "settings"
+      ]
+    },
+    "liteModePolicy": {
+      "type": "object",
+      "required": ["compatible", "disableBlur", "disableMotion", "reducePolling"],
+      "additionalProperties": false,
+      "properties": {
+        "compatible": {
+          "type": "boolean",
+          "description": "Whether the blueprint is safe to run in ZMRIX Lite Mode."
+        },
+        "disableBlur": {
+          "type": "boolean",
+          "description": "Replace translucent blur layers with flat fills in Lite Mode."
+        },
+        "disableMotion": {
+          "type": "boolean",
+          "description": "Disable subtle transitions/animations in Lite Mode."
+        },
+        "reducePolling": {
+          "type": "boolean",
+          "description": "Throttle periodic local data refreshes in Lite Mode."
+        },
+        "maxRefreshSeconds": {
+          "type": "integer",
+          "minimum": 15,
+          "maximum": 3600,
+          "description": "Optional minimum local refresh interval when Lite Mode is active."
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["author", "summary", "tags", "createdAt", "updatedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 180
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "minLength": 2,
+            "maxLength": 24
+          }
+        },
+        "preview": {
+          "$ref": "#/$defs/relativeAssetPath"
+        },
+        "license": {
+          "type": "string",
+          "enum": ["ZMRIX-Official-1.0", "MIT", "CC-BY-4.0"]
+        },
+        "homepage": {
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/isoDate"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Higher values appear earlier in catalog sorting."
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "open_panel",
+            "open_deck_card",
+            "switch_space",
+            "toggle_lite_mode",
+            "open_app_drawer",
+            "open_settings",
+            "copy_text",
+            "apply_theme",
+            "noop"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["string", "number", "boolean"]
+          }
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "device.batteryPercent",
+            "device.batteryStatus",
+            "device.storageFreeGb",
+            "device.ramUsedPercent",
+            "device.networkType",
+            "device.uptime",
+            "time.greeting",
+            "time.dateLabel",
+            "time.clock",
+            "space.activeName",
+            "tasks.pendingCount",
+            "tasks.topItems",
+            "notes.latestSnippet",
+            "notes.count",
+            "expenses.todayTotal",
+            "expenses.monthTotal",
+            "expenses.budgetPercent",
+            "clipboard.latestPreview",
+            "quote.daily",
+            "word.daily",
+            "media.nowPlaying",
+            "controls.wifiEnabled",
+            "controls.bluetoothEnabled",
+            "controls.dndEnabled",
+            "launcher.liteMode",
+            "launcher.appVersion"
+          ],
+          "description": "Strict allowlist of local, on-device ZMRIX data bindings (zero cloud telemetry)."
+        },
+        "fallback": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "format": {
+          "type": "string",
+          "maxLength": 48
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["id", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "maxLength": 48
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "header",
+            "text",
+            "stat",
+            "stat_row",
+            "progress",
+            "list",
+            "divider",
+            "spacer",
+            "chip_row",
+            "action_button",
+            "action_grid",
+            "panel_embed",
+            "quote_box",
+            "media_strip"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 360
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "maxLength": 40
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["default", "accent", "muted", "positive", "warning", "error"]
+        },
+        "maxItems": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "panelType": {
+          "$ref": "#/$defs/aiPanelType"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "heightDp": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 48
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["label"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "maxLength": 48 },
+              "value": { "type": "string", "maxLength": 48 },
+              "icon": { "type": "string", "pattern": "^[a-z0-9_]+$", "maxLength": 40 },
+              "binding": { "$ref": "#/$defs/binding" },
+              "action": { "$ref": "#/$defs/action" },
+              "tone": {
+                "type": "string",
+                "enum": ["default", "accent", "muted", "positive", "warning", "error"]
+              }
+            }
+          }
+        },
+        "hideInLiteMode": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "focus-cockpit-panel",
+  "kind": "panel",
+  "name": "Focus Cockpit",
+  "version": "1.0.0",
+  "minAppVersionCode": 6,
+  "spaceScope": "work",
+  "metadata": {
+    "author": "Mohammad Zamiruddin (codezmr)",
+    "summary": "A tileable two-column floating workspace pairing Tasks, Notes, and live device headroom.",
+    "description": "Ideal for tablets, foldables, and wide screens. Tiles cleanly on the left or right half alongside your main ZMRIX Essentials Deck so you can review tasks and capture notes without switching apps.",
+    "tags": ["panel", "focus", "tablet", "productivity"],
+    "preview": "previews/focus-cockpit-panel.svg",
+    "license": "ZMRIX-Official-1.0",
+    "homepage": "https://codezmr.github.io/zmrix-store/",
+    "createdAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "featured": true,
+    "priority": 92
+  },
+  "liteMode": {
+    "compatible": true,
+    "disableBlur": true,
+    "disableMotion": true,
+    "reducePolling": true,
+    "maxRefreshSeconds": 120
+  },
+  "panel": {
+    "title": "Focus Cockpit",
+    "icon": "dashboard_customize",
+    "basePanelType": "tasks",
+    "window": {
+      "defaultWidthDp": 420,
+      "defaultHeightDp": 520,
+      "minWidthDp": 280,
+      "minHeightDp": 320,
+      "resizable": true,
+      "minimizable": true,
+      "tileable": true,
+      "preferredTileSlot": "right"
+    },
+    "layout": "two_column",
+    "sections": [
+      {
+        "id": "tasks_section",
+        "title": "Tasks",
+        "panelType": "tasks",
+        "collapsible": false,
+        "blocks": [
+          {
+            "id": "pending_badge",
+            "type": "stat",
+            "title": "Open Tasks",
+            "binding": {
+              "source": "tasks.pendingCount",
+              "fallback": "0"
+            },
+            "tone": "accent"
+          },
+          {
+            "id": "task_items",
+            "type": "list",
+            "title": "Priority Queue",
+            "maxItems": 6,
+            "binding": {
+              "source": "tasks.topItems",
+              "fallback": "All caught up."
+            }
+          },
+          {
+            "id": "open_full_tasks",
+            "type": "action_button",
+            "title": "Manage Tasks",
+            "icon": "checklist",
+            "action": {
+              "type": "open_panel",
+              "target": "tasks"
+            }
+          }
+        ]
+      },
+      {
+        "id": "notes_section",
+        "title": "Notes & Status",
+        "panelType": "notes",
+        "collapsible": true,
+        "blocks": [
+          {
+            "id": "note_preview",
+            "type": "text",
+            "title": "Scratchpad",
+            "binding": {
+              "source": "notes.latestSnippet",
+              "fallback": "No recent notes yet."
+            },
+            "action": {
+              "type": "open_panel",
+              "target": "notes"
+            }
+          },
+          {
+            "id": "clip_preview",
+            "type": "text",
+            "title": "Clipboard",
+            "binding": {
+              "source": "clipboard.latestPreview",
+              "fallback": "Clipboard empty."
+            },
+            "action": {
+              "type": "open_panel",
+              "target": "clipboard"
+            }
+          },
+          {
+            "id": "lite_divider",
+            "type": "divider"
+          },
+          {
+            "id": "vitals",
+            "type": "stat_row",
+            "items": [
+              {
+                "label": "Battery",
+                "binding": { "source": "device.batteryPercent", "fallback": "--%" }
+              },
+              {
+                "label": "RAM",
+                "binding": { "source": "device.ramUsedPercent", "fallback": "--%" }
+              }
+            ],
+            "hideInLiteMode": false
+          }
+        ]
+      }
+    ],
+    "footerActions": [
+      {
+        "type": "toggle_lite_mode",
+        "label": "Lite Mode"
+      },
+      {
+        "type": "switch_space",
+        "label": "Switch Space"
+      },
+      {
+        "type": "open_panel",
+        "target": "settings",
+        "label": "Settings"
+      }
+    ]
+  }
+}

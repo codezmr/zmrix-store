@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "warm-sand-paper",
+  "kind": "theme",
+  "name": "Warm Sand Paper",
+  "version": "1.0.0",
+  "minAppVersionCode": 6,
+  "spaceScope": "both",
+  "metadata": {
+    "author": "Mohammad Zamiruddin (codezmr)",
+    "summary": "Daylight-friendly matte paper theme with warm stone cards and terracotta/cobalt space accents.",
+    "description": "Inspired by archival index cards and calm print typography. Ideal for outdoor readability and long writing sessions inside ZMRIX Notes and Tasks panels.",
+    "tags": ["light", "paper", "warm", "minimal"],
+    "preview": "previews/warm-sand-paper.svg",
+    "license": "ZMRIX-Official-1.0",
+    "homepage": "https://codezmr.github.io/zmrix-store/",
+    "createdAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "featured": true,
+    "priority": 90
+  },
+  "liteMode": {
+    "compatible": true,
+    "disableBlur": true,
+    "disableMotion": true,
+    "reducePolling": true
+  },
+  "theme": {
+    "baseMode": "PAPER",
+    "tokens": {
+      "isDark": false,
+      "activeAccent": "#D1492F",
+      "activeAccentSoft": "#F5DDD6",
+      "personalAccent": "#D1492F",
+      "workAccent": "#2557B8",
+      "subtleCardFill": "#FAF6EFE6",
+      "subtleBorder": "#DDD3C2",
+      "glassDockFill": "#F2ECE1E6",
+      "scrim": "#231E1866",
+      "textPrimary": "#211E1A",
+      "textSecondary": "#62594E",
+      "cornerRadiusScale": 0.9
+    },
+    "material3": {
+      "primary": "#D1492F",
+      "secondary": "#2557B8",
+      "background": "#F3EDE2",
+      "surface": "#FAF6EF",
+      "surfaceVariant": "#EAE2D3",
+      "onBackground": "#211E1A",
+      "onSurface": "#211E1A",
+      "onSurfaceVariant": "#62594E",
+      "outline": "#D2C7B4",
+      "error": "#B91C1C"
+    },
+    "effects": {
+      "cardElevationDp": 1,
+      "dockBlurDp": 8,
+      "borderWidthDp": 1,
+      "accentGlow": false
+    }
+  }
+}
