@@ -1,12 +1,13 @@
 {
-  "latestVersionCode": 6,
-  "latestVersionName": "v2.2",
+  "latestVersionCode": 9,
+  "latestVersionName": "v3.1",
   "releaseUrl": "https://github.com/codezmr/zmrix-store/releases",
   "changelog": [
     "Official ZMRIX Store blueprint schema v1 support",
-    "Personal & Work space accent presets and MonolithTokens compatibility",
-    "2D Infinite Essentials Deck cards and tileable Floating Workspace Panels",
-    "Automatic Lite Mode degradation and SHA-256 verification"
+    "Onboarding & interactive guide, Low-Resource Mode & App Resource Monitor",
+    "Custom Essentials Deck cards, third-party Android widget hosting & Quick Controls",
+    "Animated ZMRIX Live Wallpapers, Wallpaper Studio & Expense Tracker",
+    "Personal & Work space accent presets and persistent release signing"
   ],
   "mandatory": false
 }
