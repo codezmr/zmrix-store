@@ -1,13 +1,13 @@
 {
-  "latestVersionCode": 9,
-  "latestVersionName": "v3.1",
+  "latestVersionCode": 10,
+  "latestVersionName": "v3.2",
   "releaseUrl": "https://github.com/codezmr/zmrix-store/releases",
   "changelog": [
-    "Official ZMRIX Store blueprint schema v1 support",
-    "Onboarding & interactive guide, Low-Resource Mode & App Resource Monitor",
-    "Custom Essentials Deck cards, third-party Android widget hosting & Quick Controls",
-    "Animated ZMRIX Live Wallpapers, Wallpaper Studio & Expense Tracker",
-    "Personal & Work space accent presets and persistent release signing"
+    "Theme wallpaper support from ZMRIX Official Store (procedural, SHA-256 .webp, preset, animated)",
+    "Zero-bloat procedural wallpapers added to all official themes",
+    "Official ZMRIX Store blueprint schema v1 aligned with StoreJsonParser.kt",
+    "Onboarding & guide, Low-Resource Mode, Essentials Deck & third-party widgets",
+    "Live Wallpapers, Wallpaper Studio, Expense Tracker & persistent release signing"
   ],
   "mandatory": false
 }
