@@ -1,13 +1,13 @@
 {
-  "latestVersionCode": 10,
-  "latestVersionName": "v3.2",
+  "latestVersionCode": 11,
+  "latestVersionName": "v3.3",
   "releaseUrl": "https://github.com/codezmr/zmrix-store/releases",
   "changelog": [
-    "Theme wallpaper support from ZMRIX Official Store (procedural, SHA-256 .webp, preset, animated)",
-    "Zero-bloat procedural wallpapers added to all official themes",
-    "Official ZMRIX Store blueprint schema v1 aligned with StoreJsonParser.kt",
-    "Onboarding & guide, Low-Resource Mode, Essentials Deck & third-party widgets",
-    "Live Wallpapers, Wallpaper Studio, Expense Tracker & persistent release signing"
+    "Play Store readiness: permanent package ID com.codezmr.zmrix",
+    "Added direct and play build flavors with Play-safe update behavior",
+    "Hosted Privacy Policy at https://codezmr.github.io/zmrix-store/privacy.html",
+    "Added in-app Privacy Policy link in ZMRIX Studio About section",
+    "CI now produces both signed direct APK and Play Store .aab bundle"
   ],
   "mandatory": false
 }

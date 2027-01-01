@@ -1,6 +1,6 @@
 # `codezmr/zmrix-store` — Official ZMRIX Launcher Store
 
-Public, read-only, zero-cost static backend for **ZMRIX Launcher** (`com.aistudio.monolithlauncher.vrtxqa`, `v2.2` / `versionCode: 6`, `minSdk: 24`, `targetSdk: 37`), published by **Mohammad Zamiruddin (`codezmr`)**.
+Public, read-only, zero-cost static backend for **ZMRIX Launcher** (`com.codezmr.zmrix`, `v3.3` / `versionCode: 11`, `minSdk: 24`, `targetSdk: 37`), published by **Mohammad Zamiruddin (`codezmr`)**.
 
 All store items are **pure declarative JSON blueprints** (`schemaVersion: 1`) — never APKs, `.dex`, `.jar`, `.so`, or executable scripts.
 
@@ -11,6 +11,7 @@ All store items are **pure declarative JSON blueprints** (`schemaVersion: 1`) �
 | Resource | URL |
 |----------|-----|
 | Store Landing Page | `https://codezmr.github.io/zmrix-store/` |
+| Privacy Policy | `https://codezmr.github.io/zmrix-store/privacy.html` |
 | Catalog Manifest | `https://codezmr.github.io/zmrix-store/catalog.json` |
 | Full SHA-256 Index | `https://codezmr.github.io/zmrix-store/checksums.json` |
 | App Release Metadata | `https://codezmr.github.io/zmrix-store/config/app-release.json` |
