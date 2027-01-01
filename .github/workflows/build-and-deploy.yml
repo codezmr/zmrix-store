@@ -57,6 +57,7 @@ jobs:
       - name: Stage static store site for GitHub Pages
         run: |
           cp index.html _site/index.html
+          cp privacy.html _site/privacy.html
           cp -r schema _site/schema
           cp -r plugins _site/plugins
           cp -r previews _site/previews

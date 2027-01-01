@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ZMRIX Launcher</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0b0f17;
+      --surface: #121824;
+      --border: #2a3446;
+      --text: #e9eef6;
+      --muted: #94a3b8;
+      --accent: #ff5a36;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4efe6;
+        --surface: #fcf9f3;
+        --border: #d6cec0;
+        --text: #1f1d1a;
+        --muted: #665f54;
+        --accent: #c84b31;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; line-height: 1.2; }
+    h2 { margin: 28px 0 10px; font-size: 1.2rem; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 18px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--text); font-weight: 600; }
+    td { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--text);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="badge">ZMRIX Launcher • Privacy Policy</div>
+      <h1>Privacy Policy</h1>
+      <p>
+        <strong>App:</strong> ZMRIX Launcher (<code>com.codezmr.zmrix</code>)<br />
+        <strong>Developer:</strong> Mohammad Zamiruddin (<code>codezmr</code>)<br />
+        <strong>Effective date:</strong> January 1, 2027
+      </p>
+    </header>
+
+    <div class="card">
+      <p style="margin: 0;">
+        <strong>Summary:</strong> ZMRIX is built local-first. We do <strong>not</strong> sell your data, show ads,
+        use analytics SDKs, monitor your clipboard in the background, or collect your notification messages.
+        Your notes, tasks, expenses, folders, preferences, and app lock PIN stay on your device.
+      </p>
+    </div>
+
+    <h2>1. Data Stored Locally on Your Device</h2>
+    <p>ZMRIX stores the following information only in local Android app storage (Room database and DataStore preferences):</p>
+    <ul>
+      <li>Launcher layout, pinned apps, hidden apps, folders, themes, clock/battery styles, and gesture settings.</li>
+      <li>Quick Notes, Daily Tasks, Expense Tracker entries, and Focus Timer settings.</li>
+      <li>Manually saved clipboard clips (captured <strong>only</strong> when you explicitly tap <em>Save Current</em> while the clipboard panel is open).</li>
+      <li>App Lock PIN stored as a salted hash (never in plain text).</li>
+    </ul>
+    <p>
+      Portable JSON backups that you manually export explicitly <strong>exclude</strong> your App Lock PIN hash/salt and clipboard history.
+    </p>
+
+    <h2>2. Data Collection &amp; Third-Party Services</h2>
+    <p>
+      ZMRIX does <strong>not</strong> collect personal information, account profiles, location data, contacts, call logs, SMS,
+      or advertising identifiers, and includes <strong>no third-party advertising or analytics SDKs</strong>.
+    </p>
+    <p>When your device is online, optional features may make direct HTTPS requests to:</p>
+    <ul>
+      <li><strong>ZMRIX Official Store</strong> (<code>https://codezmr.github.io/zmrix-store/</code>) — read-only declarative JSON themes, Essentials Deck cards, and workspace panels (verified via SHA-256). No personal data is sent.</li>
+      <li><strong>Daily Quote / Word enrichment</strong> — optional online refresh with bundled offline fallbacks.</li>
+    </ul>
+
+    <h2>3. Permissions &amp; How They Are Used</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Permission / Service</th>
+          <th>Requirement</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>QUERY_ALL_PACKAGES</code></td>
+          <td>Required</td>
+          <td>Discover and launch installed apps across Personal and Work profiles as a Home launcher. App lists never leave your device.</td>
+        </tr>
+        <tr>
+          <td><code>REQUEST_DELETE_PACKAGES</code></td>
+          <td>Required</td>
+          <td>Open the standard Android uninstall confirmation dialog when you choose <em>Uninstall</em> on an app.</td>
+        </tr>
+        <tr>
+          <td><code>INTERNET</code></td>
+          <td>Optional</td>
+          <td>Load read-only blueprints from the ZMRIX Official Store and optional daily quote/word enrichment.</td>
+        </tr>
+        <tr>
+          <td><code>EXPAND_STATUS_BAR</code></td>
+          <td>Optional</td>
+          <td>Expand the Android notification shade when using a swipe-down gesture.</td>
+        </tr>
+        <tr>
+          <td><code>POST_NOTIFICATIONS</code></td>
+          <td>Optional (Android 13+)</td>
+          <td>Display the optional Lock Screen Info Card notification if enabled by the user.</td>
+        </tr>
+        <tr>
+          <td><code>ACCESS_NOTIFICATION_POLICY</code></td>
+          <td>Optional</td>
+          <td>Toggle silent/ringer mode cleanly with Do Not Disturb awareness in Quick Controls.</td>
+        </tr>
+        <tr>
+          <td><code>WRITE_SETTINGS</code></td>
+          <td>Optional (Special Access)</td>
+          <td>Adjust screen brightness and auto-rotate from Quick Controls when granted by the user.</td>
+        </tr>
+        <tr>
+          <td><code>PACKAGE_USAGE_STATS</code></td>
+          <td>Optional (Special Access)</td>
+          <td>Display local screen-time metrics inside the App Drawer. Processed strictly on-device.</td>
+        </tr>
+        <tr>
+          <td><code>NotificationListenerService</code></td>
+          <td>Optional (User-enabled)</td>
+          <td>Count active notifications to display icon badges only. ZMRIX <strong>never</strong> reads, stores, or transmits notification message text.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Clipboard &amp; App Lock Disclosures</h2>
+    <ul>
+      <li><strong>Clipboard:</strong> ZMRIX never monitors your clipboard in the background. Clips marked as sensitive on Android 13+ are automatically skipped.</li>
+      <li><strong>App Lock:</strong> Provides launcher-level gating when launching apps from ZMRIX. It cannot block launches via Android Recents, Notifications, Deep Links, System Settings, or other launchers.</li>
+    </ul>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>
+      Because all user data is stored locally on your device, you have full control over it at all times:
+    </p>
+    <ul>
+      <li>Go to <strong>ZMRIX Studio → Privacy &amp; Reset → Reset All</strong> to wipe all local ZMRIX data (without affecting your installed apps).</li>
+      <li>Or uninstall ZMRIX from your device to permanently remove all app data.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      ZMRIX does not knowingly collect personal information from children or anyone else.
+    </p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>
+      If this policy is updated in the future, the revised version and updated effective date will be published at this URL.
+    </p>
+
+    <h2>8. Contact</h2>
+    <p>
+      For privacy questions or support regarding ZMRIX Launcher, contact:<br />
+      <strong>Mohammad Zamiruddin (codezmr)</strong> — <a href="mailto:codezmr.dev@gmail.com">codezmr.dev@gmail.com</a>
+    </p>
+
+    <footer>
+      <a href="https://codezmr.github.io/zmrix-store/">← Back to ZMRIX Official Store</a>
+    </footer>
+  </main>
+</body>
+</html>
