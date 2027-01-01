@@ -5,7 +5,7 @@
   "storeName": "ZMRIX Official Store",
   "publisher": "Mohammad Zamiruddin (codezmr)",
   "baseUrl": "https://codezmr.github.io/zmrix-store/",
-  "generatedAt": "2027-01-01T02:53:15Z",
+  "generatedAt": "2027-01-01T03:44:59Z",
   "counts": {
     "total": 7,
     "themes": 3,
@@ -35,8 +35,8 @@
       "official": true,
       "downloadPath": "plugins/themes/midnight-slate.json",
       "downloadUrl": "https://codezmr.github.io/zmrix-store/plugins/themes/midnight-slate.json",
-      "sizeBytes": 1267,
-      "sha256": "a477069decf26de5faa2c1b9c041b8102545ee7df6ac02beca5902487ae8e463",
+      "sizeBytes": 1464,
+      "sha256": "be340d1319ff22ae8b414c48f960d5879914029527f44e680b6be69df6ca20a4",
       "previewPath": "previews/midnight-slate.svg",
       "previewUrl": "https://codezmr.github.io/zmrix-store/previews/midnight-slate.svg"
     },
@@ -62,8 +62,8 @@
       "official": true,
       "downloadPath": "plugins/themes/warm-sand-paper.json",
       "downloadUrl": "https://codezmr.github.io/zmrix-store/plugins/themes/warm-sand-paper.json",
-      "sizeBytes": 1238,
-      "sha256": "692694354abc3dea747d66069c60bd7076bd0ba54f9a9384bf7d3ba54684f417",
+      "sizeBytes": 1432,
+      "sha256": "fe8ae78533b97444ac023fd89b93d1e8dacb9f9545a51e6e4b6d1e4f8fd03332",
       "previewPath": "previews/warm-sand-paper.svg",
       "previewUrl": "https://codezmr.github.io/zmrix-store/previews/warm-sand-paper.svg"
     },
@@ -89,8 +89,8 @@
       "official": true,
       "downloadPath": "plugins/themes/cyber-emerald.json",
       "downloadUrl": "https://codezmr.github.io/zmrix-store/plugins/themes/cyber-emerald.json",
-      "sizeBytes": 1221,
-      "sha256": "28d48b6b99896e7e2c116ddb03cf1fdac6ffb33782822b73719c6b7a24b427b1",
+      "sizeBytes": 1415,
+      "sha256": "ae0d027e225b44966a79e0e0a10bb015cbf875b8f9937b04cc48f4b7e54fa019",
       "previewPath": "previews/cyber-emerald.svg",
       "previewUrl": "https://codezmr.github.io/zmrix-store/previews/cyber-emerald.svg"
     },

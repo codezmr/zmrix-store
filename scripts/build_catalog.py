@@ -75,6 +75,20 @@ ALLOWED_PANEL_IDS = {
 ALLOWED_SYSTEM_TARGETS = {"wifi", "bluetooth", "display", "sound", "battery", "storage"}
 ALLOWED_PROFILES = {"PERSONAL", "WORK"}
 
+ALLOWED_WALLPAPER_MODES = {"procedural", "image", "preset", "animated"}
+ALLOWED_WALLPAPER_PATTERNS = {
+    "solid", "horizon", "beam", "nebula", "grid", "eclipse",
+    "topo", "aurora", "arc", "monolith", "glass",
+}
+ALLOWED_ANIMATED_STYLES = {
+    "NEON_HORIZON", "AURORA_DRIFT", "TOPO_WAVE",
+    "ORBIT_RINGS", "STARFIELD_PULSE", "LIQUID_MESH",
+}
+ALLOWED_WALLPAPER_KEYS = {
+    "mode", "pattern", "startHex", "endHex", "accentHex",
+    "imagePath", "presetId", "animatedStyle", "dimAlpha", "isLight",
+}
+
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -189,6 +203,33 @@ def validate_blueprint(data: dict[str, Any], rel_path: Path, expected_type: str)
             for k, v in colors.items():
                 if not HEX_COLOR_REGEX.match(str(v)):
                     errors.append(f"{rel_path}: colors.{k} invalid hex '{v}'")
+        wp = data.get("wallpaper")
+        if not isinstance(wp, dict):
+            errors.append(f"{rel_path}: theme missing wallpaper object")
+        else:
+            extra_keys = set(wp.keys()) - ALLOWED_WALLPAPER_KEYS
+            if extra_keys:
+                errors.append(f"{rel_path}: wallpaper has unexpected properties: {sorted(extra_keys)}")
+            mode = wp.get("mode")
+            if mode not in ALLOWED_WALLPAPER_MODES:
+                errors.append(f"{rel_path}: wallpaper.mode invalid '{mode}'")
+            if "pattern" in wp and wp["pattern"] not in ALLOWED_WALLPAPER_PATTERNS:
+                errors.append(f"{rel_path}: wallpaper.pattern invalid '{wp['pattern']}'")
+            if "animatedStyle" in wp and wp["animatedStyle"] not in ALLOWED_ANIMATED_STYLES:
+                errors.append(f"{rel_path}: wallpaper.animatedStyle invalid '{wp['animatedStyle']}'")
+            for ckey in ("startHex", "endHex", "accentHex"):
+                if ckey in wp and not HEX_COLOR_REGEX.match(str(wp[ckey])):
+                    errors.append(f"{rel_path}: wallpaper.{ckey} invalid hex '{wp[ckey]}'")
+            if "dimAlpha" in wp:
+                da = wp["dimAlpha"]
+                if not isinstance(da, (int, float)) or isinstance(da, bool) or not (0.0 <= float(da) <= 0.65):
+                    errors.append(f"{rel_path}: wallpaper.dimAlpha must be between 0.0 and 0.65")
+            if "isLight" in wp and not isinstance(wp["isLight"], bool):
+                errors.append(f"{rel_path}: wallpaper.isLight must be a boolean")
+            if "imagePath" in wp:
+                ip = str(wp["imagePath"])
+                if not ip or ".." in ip or ip.startswith("/") or ip.startswith("http"):
+                    errors.append(f"{rel_path}: wallpaper.imagePath must be a safe relative path")
     elif expected_type == "card":
         pages = data.get("pages")
         if not isinstance(pages, list) or not (1 <= len(pages) <= 4):

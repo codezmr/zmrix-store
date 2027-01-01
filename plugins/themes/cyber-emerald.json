@@ -35,5 +35,14 @@
     "subtleBorder": "#1E332B",
     "glassDockFill": "#EB050807",
     "scrim": "#CC000000"
+  },
+  "wallpaper": {
+    "mode": "procedural",
+    "pattern": "grid",
+    "startHex": "#000000",
+    "endHex": "#071A14",
+    "accentHex": "#10B981",
+    "dimAlpha": 0.18,
+    "isLight": false
   }
 }

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "storeId": "codezmr/zmrix-store",
-  "generatedAt": "2027-01-01T02:53:15Z",
+  "generatedAt": "2027-01-01T03:44:59Z",
   "algorithm": "sha256",
   "files": {
     "catalog.json": {
-      "sha256": "9188535b02d6fc4f41f8d854ceb6aa570741c11e4e05d24f89beb76157743516",
+      "sha256": "402b57aa09435a316c89ec2f4896939c0ae90a7bbd3e005bc22f3bd642e3b704",
       "sizeBytes": 8739
     },
     "plugins/cards/budget-pulse-card.json": {
@@ -25,16 +25,16 @@
       "sizeBytes": 2195
     },
     "plugins/themes/cyber-emerald.json": {
-      "sha256": "28d48b6b99896e7e2c116ddb03cf1fdac6ffb33782822b73719c6b7a24b427b1",
-      "sizeBytes": 1221
+      "sha256": "ae0d027e225b44966a79e0e0a10bb015cbf875b8f9937b04cc48f4b7e54fa019",
+      "sizeBytes": 1415
     },
     "plugins/themes/midnight-slate.json": {
-      "sha256": "a477069decf26de5faa2c1b9c041b8102545ee7df6ac02beca5902487ae8e463",
-      "sizeBytes": 1267
+      "sha256": "be340d1319ff22ae8b414c48f960d5879914029527f44e680b6be69df6ca20a4",
+      "sizeBytes": 1464
     },
     "plugins/themes/warm-sand-paper.json": {
-      "sha256": "692694354abc3dea747d66069c60bd7076bd0ba54f9a9384bf7d3ba54684f417",
-      "sizeBytes": 1238
+      "sha256": "fe8ae78533b97444ac023fd89b93d1e8dacb9f9545a51e6e4b6d1e4f8fd03332",
+      "sizeBytes": 1432
     },
     "previews/budget-pulse-card.svg": {
       "sha256": "8d23448ac9ff730f2ae99b7cf8d84f776ed80ce1f04562d2754d39da9627de61",
