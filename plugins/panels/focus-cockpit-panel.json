@@ -1,153 +1,86 @@
 {
   "schemaVersion": 1,
   "id": "focus-cockpit-panel",
-  "kind": "panel",
+  "type": "panel",
   "name": "Focus Cockpit",
+  "tagline": "Tileable floating workspace pairing Tasks, Checklist, and Vitals.",
+  "description": "Ideal for tablets, foldables, and wide screens. Tiles cleanly alongside your Essentials Deck so you can review tasks, track hydration, and monitor device headroom without switching apps.",
+  "author": "Mohammad Zamiruddin (codezmr)",
+  "official": true,
   "version": "1.0.0",
   "minAppVersionCode": 6,
-  "spaceScope": "work",
-  "metadata": {
-    "author": "Mohammad Zamiruddin (codezmr)",
-    "summary": "A tileable two-column floating workspace pairing Tasks, Notes, and live device headroom.",
-    "description": "Ideal for tablets, foldables, and wide screens. Tiles cleanly on the left or right half alongside your main ZMRIX Essentials Deck so you can review tasks and capture notes without switching apps.",
-    "tags": ["panel", "focus", "tablet", "productivity"],
-    "preview": "previews/focus-cockpit-panel.svg",
-    "license": "ZMRIX-Official-1.0",
-    "homepage": "https://codezmr.github.io/zmrix-store/",
-    "createdAt": "2027-01-01",
-    "updatedAt": "2027-01-01",
-    "featured": true,
-    "priority": 92
-  },
-  "liteMode": {
-    "compatible": true,
-    "disableBlur": true,
-    "disableMotion": true,
-    "reducePolling": true,
-    "maxRefreshSeconds": 120
-  },
-  "panel": {
-    "title": "Focus Cockpit",
-    "icon": "dashboard_customize",
-    "basePanelType": "tasks",
-    "window": {
-      "defaultWidthDp": 420,
-      "defaultHeightDp": 520,
-      "minWidthDp": 280,
-      "minHeightDp": 320,
-      "resizable": true,
-      "minimizable": true,
-      "tileable": true,
-      "preferredTileSlot": "right"
+  "updatedAt": "2027-01-01",
+  "featured": true,
+  "tags": ["panel", "focus", "tablet", "productivity"],
+  "accentHex": "#3B82F6",
+  "liteModeSafe": true,
+  "requiresNetwork": false,
+  "preview": "previews/focus-cockpit-panel.svg",
+  "defaultTitle": "Focus Cockpit",
+  "defaultMaximized": false,
+  "preferredWidthDp": 360,
+  "preferredHeightDp": 520,
+  "sections": [
+    {
+      "id": "execution",
+      "title": "Execution",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Deep Focus",
+          "subtitle": "Work session tracker",
+          "badge": "WORK"
+        },
+        {
+          "type": "checklist",
+          "stateKey": "focus_cockpit_steps",
+          "title": "Session steps",
+          "defaultItems": ["Pick one goal", "Silence distractions", "Ship & review"]
+        },
+        {
+          "type": "counter_row",
+          "stateKey": "focus_cockpit_water",
+          "label": "Hydration",
+          "initialValue": 0,
+          "step": 1,
+          "unit": "cups"
+        },
+        {
+          "type": "button_row",
+          "items": [
+            { "label": "Tasks", "icon": "tasks", "action": { "kind": "open_panel", "panelId": "tasks" } },
+            { "label": "Notes", "icon": "notes", "action": { "kind": "open_panel", "panelId": "notes" } }
+          ]
+        }
+      ]
     },
-    "layout": "two_column",
-    "sections": [
-      {
-        "id": "tasks_section",
-        "title": "Tasks",
-        "panelType": "tasks",
-        "collapsible": false,
-        "blocks": [
-          {
-            "id": "pending_badge",
-            "type": "stat",
-            "title": "Open Tasks",
-            "binding": {
-              "source": "tasks.pendingCount",
-              "fallback": "0"
-            },
-            "tone": "accent"
-          },
-          {
-            "id": "task_items",
-            "type": "list",
-            "title": "Priority Queue",
-            "maxItems": 6,
-            "binding": {
-              "source": "tasks.topItems",
-              "fallback": "All caught up."
-            }
-          },
-          {
-            "id": "open_full_tasks",
-            "type": "action_button",
-            "title": "Manage Tasks",
-            "icon": "checklist",
-            "action": {
-              "type": "open_panel",
-              "target": "tasks"
-            }
-          }
-        ]
-      },
-      {
-        "id": "notes_section",
-        "title": "Notes & Status",
-        "panelType": "notes",
-        "collapsible": true,
-        "blocks": [
-          {
-            "id": "note_preview",
-            "type": "text",
-            "title": "Scratchpad",
-            "binding": {
-              "source": "notes.latestSnippet",
-              "fallback": "No recent notes yet."
-            },
-            "action": {
-              "type": "open_panel",
-              "target": "notes"
-            }
-          },
-          {
-            "id": "clip_preview",
-            "type": "text",
-            "title": "Clipboard",
-            "binding": {
-              "source": "clipboard.latestPreview",
-              "fallback": "Clipboard empty."
-            },
-            "action": {
-              "type": "open_panel",
-              "target": "clipboard"
-            }
-          },
-          {
-            "id": "lite_divider",
-            "type": "divider"
-          },
-          {
-            "id": "vitals",
-            "type": "stat_row",
-            "items": [
-              {
-                "label": "Battery",
-                "binding": { "source": "device.batteryPercent", "fallback": "--%" }
-              },
-              {
-                "label": "RAM",
-                "binding": { "source": "device.ramUsedPercent", "fallback": "--%" }
-              }
-            ],
-            "hideInLiteMode": false
-          }
-        ]
-      }
-    ],
-    "footerActions": [
-      {
-        "type": "toggle_lite_mode",
-        "label": "Lite Mode"
-      },
-      {
-        "type": "switch_space",
-        "label": "Switch Space"
-      },
-      {
-        "type": "open_panel",
-        "target": "settings",
-        "label": "Settings"
-      }
-    ]
-  }
+    {
+      "id": "vitals",
+      "title": "Device Headroom",
+      "blocks": [
+        {
+          "type": "metric_grid",
+          "columns": 3,
+          "items": [
+            { "label": "Battery", "binding": "battery.percent", "unit": "%" },
+            { "label": "RAM", "binding": "ram.usedPercent", "unit": "%" },
+            { "label": "Storage", "binding": "storage.usedPercent", "unit": "%" }
+          ]
+        },
+        {
+          "type": "progress_bar",
+          "label": "RAM usage",
+          "binding": "ram.usedPercent",
+          "accentHex": "#3B82F6"
+        },
+        {
+          "type": "button_row",
+          "items": [
+            { "label": "Personal", "action": { "kind": "switch_profile", "profile": "PERSONAL" } },
+            { "label": "Work", "action": { "kind": "switch_profile", "profile": "WORK" } }
+          ]
+        }
+      ]
+    }
+  ]
 }

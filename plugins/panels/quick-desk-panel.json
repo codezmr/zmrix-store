@@ -1,119 +1,71 @@
 {
   "schemaVersion": 1,
   "id": "quick-desk-panel",
-  "kind": "panel",
+  "type": "panel",
   "name": "Quick Desk",
+  "tagline": "Compact hub for Clipboard, Wallpapers, Drawer, Torch, and Expenses.",
+  "description": "A fast, keyboard-free floating hub giving one-tap access to your most-used ZMRIX panels, quick app shortcuts, and system settings.",
+  "author": "Mohammad Zamiruddin (codezmr)",
+  "official": true,
   "version": "1.0.0",
   "minAppVersionCode": 6,
-  "spaceScope": "both",
-  "metadata": {
-    "author": "Mohammad Zamiruddin (codezmr)",
-    "summary": "Compact floating launcher hub for Clipboard, Wallpapers, Drawer, Quote, and Expenses.",
-    "description": "Keeps ZMRIX's built-in Floating Workspace Panels one tap away in a clean resizable window. Works equally well on compact phones and wide desktop-style layouts.",
-    "tags": ["panel", "hub", "shortcuts", "compact"],
-    "preview": "previews/quick-desk-panel.svg",
-    "license": "ZMRIX-Official-1.0",
-    "homepage": "https://codezmr.github.io/zmrix-store/",
-    "createdAt": "2027-01-01",
-    "updatedAt": "2027-01-01",
-    "featured": false,
-    "priority": 70
-  },
-  "liteMode": {
-    "compatible": true,
-    "disableBlur": true,
-    "disableMotion": true,
-    "reducePolling": true
-  },
-  "panel": {
-    "title": "Quick Desk",
-    "icon": "apps",
-    "basePanelType": "drawer",
-    "window": {
-      "defaultWidthDp": 340,
-      "defaultHeightDp": 420,
-      "minWidthDp": 260,
-      "minHeightDp": 280,
-      "resizable": true,
-      "minimizable": true,
-      "tileable": true,
-      "preferredTileSlot": "auto"
+  "updatedAt": "2027-01-01",
+  "featured": false,
+  "tags": ["panel", "hub", "shortcuts", "compact"],
+  "accentHex": "#F59E0B",
+  "liteModeSafe": true,
+  "requiresNetwork": false,
+  "preview": "previews/quick-desk-panel.svg",
+  "defaultTitle": "Quick Desk",
+  "defaultMaximized": false,
+  "preferredWidthDp": 340,
+  "preferredHeightDp": 460,
+  "sections": [
+    {
+      "id": "hub",
+      "title": "Launcher Hub",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Quick Desk",
+          "subtitle": "One-tap utilities",
+          "badge": "HUB"
+        },
+        {
+          "type": "app_shortcuts",
+          "label": "Pinned apps",
+          "slots": 4
+        },
+        { "type": "divider" },
+        {
+          "type": "button_row",
+          "items": [
+            { "label": "Clipboard", "action": { "kind": "open_panel", "panelId": "clipboard" } },
+            { "label": "Wallpapers", "action": { "kind": "open_panel", "panelId": "wallpapers" } }
+          ]
+        },
+        {
+          "type": "button_row",
+          "items": [
+            { "label": "Expenses", "action": { "kind": "open_panel", "panelId": "expenses" } },
+            { "label": "Drawer", "action": { "kind": "open_panel", "panelId": "drawer" } }
+          ]
+        }
+      ]
     },
-    "layout": "stack",
-    "sections": [
-      {
-        "id": "desk_grid",
-        "title": "Workspace Tools",
-        "blocks": [
-          {
-            "id": "tools",
-            "type": "action_grid",
-            "columns": 2,
-            "items": [
-              {
-                "label": "Clipboard",
-                "icon": "content_paste",
-                "action": { "type": "open_panel", "target": "clipboard" }
-              },
-              {
-                "label": "Expenses",
-                "icon": "receipt_long",
-                "action": { "type": "open_panel", "target": "expenses" }
-              },
-              {
-                "label": "Wallpapers",
-                "icon": "wallpaper",
-                "action": { "type": "open_panel", "target": "wallpapers" }
-              },
-              {
-                "label": "System",
-                "icon": "memory",
-                "action": { "type": "open_panel", "target": "system" }
-              },
-              {
-                "label": "App Drawer",
-                "icon": "apps",
-                "action": { "type": "open_app_drawer" }
-              },
-              {
-                "label": "Settings",
-                "icon": "settings",
-                "action": { "type": "open_settings" }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "daily_spark",
-        "title": "Daily Spark",
-        "blocks": [
-          {
-            "id": "quote",
-            "type": "quote_box",
-            "binding": {
-              "source": "quote.daily",
-              "fallback": "Calm tools build calm minds."
-            },
-            "action": {
-              "type": "open_panel",
-              "target": "quote"
-            }
-          }
-        ]
-      }
-    ],
-    "footerActions": [
-      {
-        "type": "open_panel",
-        "target": "notes",
-        "label": "New Note"
-      },
-      {
-        "type": "open_panel",
-        "target": "tasks",
-        "label": "Tasks"
-      }
-    ]
-  }
+    {
+      "id": "controls",
+      "title": "Quick Controls",
+      "blocks": [
+        {
+          "type": "button_row",
+          "items": [
+            { "label": "Torch", "action": { "kind": "toggle_torch" } },
+            { "label": "Wi-Fi", "action": { "kind": "open_system_settings", "target": "wifi" } },
+            { "label": "Display", "action": { "kind": "open_system_settings", "target": "display" } }
+          ]
+        }
+      ]
+    }
+  ]
 }

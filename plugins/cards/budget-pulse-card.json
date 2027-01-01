@@ -1,130 +1,84 @@
 {
   "schemaVersion": 1,
   "id": "budget-pulse-card",
-  "kind": "card",
+  "type": "card",
   "name": "Budget Pulse",
+  "tagline": "Track spending, monthly budget progress, and device health.",
+  "description": "A compact two-page Essentials Deck card surfacing your local Expense Tracker budget usage alongside battery, RAM, and storage headroom.",
+  "author": "Mohammad Zamiruddin (codezmr)",
+  "official": true,
   "version": "1.0.0",
   "minAppVersionCode": 6,
-  "spaceScope": "personal",
-  "metadata": {
-    "author": "Mohammad Zamiruddin (codezmr)",
-    "summary": "Track daily spending, monthly budget progress, and system health across two crisp horizontal pages.",
-    "description": "Reads exclusively from ZMRIX's on-device Expenses and System stores with zero cloud sync. Designed to keep your budget visible without opening a spreadsheet.",
-    "tags": ["card", "expenses", "budget", "offline"],
-    "preview": "previews/budget-pulse-card.svg",
-    "license": "ZMRIX-Official-1.0",
-    "homepage": "https://codezmr.github.io/zmrix-store/",
-    "createdAt": "2027-01-01",
-    "updatedAt": "2027-01-01",
-    "featured": false,
-    "priority": 75
-  },
-  "liteMode": {
-    "compatible": true,
-    "disableBlur": true,
-    "disableMotion": true,
-    "reducePolling": true,
-    "maxRefreshSeconds": 600
-  },
-  "card": {
-    "slotTitle": "Budget",
-    "icon": "account_balance_wallet",
-    "preferredHeight": "compact",
-    "pages": [
-      {
-        "id": "spend",
-        "title": "Spend",
-        "icon": "payments",
-        "blocks": [
-          {
-            "id": "spend_stats",
-            "type": "stat_row",
-            "items": [
-              {
-                "label": "Today",
-                "binding": {
-                  "source": "expenses.todayTotal",
-                  "fallback": "₹0"
-                },
-                "tone": "default"
-              },
-              {
-                "label": "This Month",
-                "binding": {
-                  "source": "expenses.monthTotal",
-                  "fallback": "₹0"
-                },
-                "tone": "accent"
-              }
-            ]
-          },
-          {
-            "id": "budget_bar",
-            "type": "progress",
-            "title": "Monthly Budget Used",
-            "binding": {
-              "source": "expenses.budgetPercent",
-              "fallback": "0"
-            },
-            "tone": "accent"
-          },
-          {
-            "id": "open_expenses",
-            "type": "action_button",
-            "title": "Open Expenses Panel",
-            "icon": "open_in_new",
-            "action": {
-              "type": "open_panel",
-              "target": "expenses",
-              "label": "Log Expense"
-            }
-          }
-        ]
-      },
-      {
-        "id": "device-pulse",
-        "title": "Device",
-        "icon": "memory",
-        "blocks": [
-          {
-            "id": "sys_row",
-            "type": "stat_row",
-            "items": [
-              {
-                "label": "RAM",
-                "binding": {
-                  "source": "device.ramUsedPercent",
-                  "fallback": "--%"
-                }
-              },
-              {
-                "label": "Free",
-                "binding": {
-                  "source": "device.storageFreeGb",
-                  "fallback": "-- GB"
-                }
-              },
-              {
-                "label": "Net",
-                "binding": {
-                  "source": "device.networkType",
-                  "fallback": "Offline"
-                }
-              }
-            ]
-          },
-          {
-            "id": "open_system",
-            "type": "action_button",
-            "title": "System Monitor",
-            "icon": "speed",
-            "action": {
-              "type": "open_panel",
-              "target": "system"
-            }
-          }
-        ]
-      }
-    ]
-  }
+  "updatedAt": "2027-01-01",
+  "featured": false,
+  "tags": ["card", "expenses", "budget", "offline"],
+  "accentHex": "#10B981",
+  "liteModeSafe": true,
+  "requiresNetwork": false,
+  "preview": "previews/budget-pulse-card.svg",
+  "preferredOrder": 2,
+  "pages": [
+    {
+      "id": "spending",
+      "title": "Spending",
+      "subtitle": "Monthly budget pulse",
+      "blocks": [
+        {
+          "type": "header",
+          "title": "Budget Pulse",
+          "subtitle": "Offline local expenses",
+          "badge": "LOCAL"
+        },
+        {
+          "type": "metric_grid",
+          "columns": 2,
+          "items": [
+            { "label": "Spent", "binding": "expenses.monthTotal" },
+            { "label": "Budget Used", "binding": "expenses.budgetPercent", "unit": "%" }
+          ]
+        },
+        {
+          "type": "progress_bar",
+          "label": "Monthly budget",
+          "binding": "expenses.budgetPercent",
+          "accentHex": "#10B981"
+        },
+        {
+          "type": "button_row",
+          "items": [
+            { "label": "Expenses", "icon": "expenses", "action": { "kind": "open_panel", "panelId": "expenses" } },
+            { "label": "Settings", "icon": "settings", "action": { "kind": "open_panel", "panelId": "settings" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vitals",
+      "title": "Device Health",
+      "subtitle": "Battery, RAM & Storage",
+      "blocks": [
+        {
+          "type": "ring_gauge",
+          "label": "Battery",
+          "binding": "battery.percent",
+          "accentHex": "#3B82F6"
+        },
+        {
+          "type": "metric_grid",
+          "columns": 2,
+          "items": [
+            { "label": "RAM Used", "binding": "ram.usedPercent", "unit": "%" },
+            { "label": "Storage Used", "binding": "storage.usedPercent", "unit": "%" }
+          ]
+        },
+        {
+          "type": "button_row",
+          "items": [
+            { "label": "System", "icon": "system", "action": { "kind": "open_panel", "panelId": "system" } },
+            { "label": "Battery", "icon": "battery", "action": { "kind": "open_system_settings", "target": "battery" } }
+          ]
+        }
+      ]
+    }
+  ]
 }
