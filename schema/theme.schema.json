@@ -2,18 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://codezmr.github.io/zmrix-store/schema/theme.schema.json",
   "title": "ZMRIX Theme Blueprint (v1)",
-  "description": "Declarative token schema mapping directly onto ZMRIX MonolithTokens and Material 3 color slots.",
+  "description": "Declarative theme schema matching ZMRIX Launcher's StoreJsonParser.kt with zero-bloat wallpaper support.",
   "type": "object",
   "required": [
     "schemaVersion",
     "id",
-    "kind",
+    "type",
     "name",
-    "version",
-    "minAppVersionCode",
-    "metadata",
-    "liteMode",
-    "theme"
+    "official",
+    "isDark",
+    "colors",
+    "wallpaper"
   ],
   "additionalProperties": false,
   "properties": {
@@ -23,13 +22,27 @@
     "id": {
       "$ref": "blueprint-common.schema.json#/$defs/pluginId"
     },
-    "kind": {
+    "type": {
       "const": "theme"
     },
     "name": {
       "type": "string",
       "minLength": 2,
       "maxLength": 48
+    },
+    "tagline": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 320
+    },
+    "author": {
+      "type": "string"
+    },
+    "official": {
+      "const": true
     },
     "version": {
       "$ref": "blueprint-common.schema.json#/$defs/semver"
@@ -39,98 +52,90 @@
       "minimum": 1,
       "maximum": 10000
     },
-    "spaceScope": {
-      "$ref": "blueprint-common.schema.json#/$defs/spaceScope"
+    "updatedAt": {
+      "type": "string"
     },
-    "metadata": {
-      "$ref": "blueprint-common.schema.json#/$defs/metadata"
+    "featured": {
+      "type": "boolean"
     },
-    "liteMode": {
-      "$ref": "blueprint-common.schema.json#/$defs/liteModePolicy"
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 6
     },
-    "theme": {
+    "accentHex": {
+      "type": "string",
+      "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$"
+    },
+    "liteModeSafe": {
+      "type": "boolean"
+    },
+    "requiresNetwork": {
+      "type": "boolean"
+    },
+    "preview": {
+      "type": "string"
+    },
+    "isDark": {
+      "type": "boolean"
+    },
+    "baseMode": {
+      "type": "string"
+    },
+    "cornerRadiusScale": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.5
+    },
+    "surfaceOpacity": {
+      "type": "number",
+      "minimum": 0.35,
+      "maximum": 1.0
+    },
+    "colors": {
       "type": "object",
-      "required": ["baseMode", "tokens", "material3"],
       "additionalProperties": false,
       "properties": {
-        "baseMode": {
-          "$ref": "blueprint-common.schema.json#/$defs/themeModePreset"
+        "background": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "surface": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "surfaceVariant": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "onBackground": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "onSurface": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "onSurfaceVariant": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "outline": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "error": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "personalAccent": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "workAccent": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "subtleCardFill": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "subtleBorder": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "glassDockFill": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "scrim": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" }
+      }
+    },
+    "wallpaper": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["procedural", "image", "preset", "animated"]
         },
-        "tokens": {
-          "type": "object",
-          "required": [
-            "isDark",
-            "activeAccent",
-            "activeAccentSoft",
-            "personalAccent",
-            "workAccent",
-            "subtleCardFill",
-            "subtleBorder",
-            "glassDockFill",
-            "scrim",
-            "textPrimary",
-            "textSecondary",
-            "cornerRadiusScale"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "isDark": { "type": "boolean" },
-            "activeAccent": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "activeAccentSoft": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "personalAccent": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "workAccent": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "subtleCardFill": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "subtleBorder": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "glassDockFill": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "scrim": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "textPrimary": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "textSecondary": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "cornerRadiusScale": {
-              "type": "number",
-              "minimum": 0.4,
-              "maximum": 1.6,
-              "description": "Multiplier applied to ZMRIX corner radii (1.0 = default)."
-            }
-          }
+        "pattern": {
+          "type": "string",
+          "enum": ["solid", "horizon", "beam", "nebula", "grid", "eclipse", "topo", "aurora", "arc", "monolith", "glass"]
         },
-        "material3": {
-          "type": "object",
-          "required": [
-            "primary",
-            "secondary",
-            "background",
-            "surface",
-            "surfaceVariant",
-            "onBackground",
-            "onSurface",
-            "onSurfaceVariant",
-            "outline",
-            "error"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "primary": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "secondary": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "background": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "surface": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "surfaceVariant": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "onBackground": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "onSurface": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "onSurfaceVariant": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "outline": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" },
-            "error": { "$ref": "blueprint-common.schema.json#/$defs/hexColor" }
-          }
+        "startHex": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "endHex": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "accentHex": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+        "imagePath": { "type": "string" },
+        "presetId": { "type": "string" },
+        "animatedStyle": {
+          "type": "string",
+          "enum": ["NEON_HORIZON", "AURORA_DRIFT", "TOPO_WAVE", "ORBIT_RINGS", "STARFIELD_PULSE", "LIQUID_MESH"]
         },
-        "effects": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "cardElevationDp": { "type": "number", "minimum": 0, "maximum": 12 },
-            "dockBlurDp": { "type": "number", "minimum": 0, "maximum": 32 },
-            "borderWidthDp": { "type": "number", "minimum": 0, "maximum": 2 },
-            "accentGlow": { "type": "boolean" }
-          }
-        }
+        "dimAlpha": { "type": "number", "minimum": 0.0, "maximum": 0.65 },
+        "isLight": { "type": "boolean" }
       }
     }
   }
