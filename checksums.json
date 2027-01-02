@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "storeId": "codezmr/zmrix-store",
-  "generatedAt": "2027-01-01T06:17:46Z",
+  "generatedAt": "2027-01-02T03:09:12Z",
   "algorithm": "sha256",
   "files": {
     "catalog.json": {
-      "sha256": "5d787c71115511a1aa4e765ae4a9f78de1a21b52ee42d292f1de2b7713847a08",
-      "sizeBytes": 8734
+      "sha256": "34751c89f5ac8e5edd6c9eb41d43ecf25a1d87e52cc7a71cbc8b8eb3eef093e6",
+      "sizeBytes": 8676
     },
     "plugins/cards/budget-pulse-card.json": {
       "sha256": "e503e362b7c2ff4f73651a20f8180853cf847ed346a975c0e0315003cd533103",

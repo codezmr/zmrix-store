@@ -1,13 +1,12 @@
 {
-  "latestVersionCode": 11,
-  "latestVersionName": "v3.3",
+  "latestVersionCode": 12,
+  "latestVersionName": "v3.4",
   "releaseUrl": "https://github.com/codezmr/zmrix-store/releases",
   "changelog": [
-    "Play Store readiness: permanent package ID com.codezmr.zmrix",
-    "Added direct and play build flavors with Play-safe update behavior",
-    "Hosted Privacy Policy at https://codezmr.github.io/zmrix-store/privacy.html",
-    "Added in-app Privacy Policy link in ZMRIX Studio About section",
-    "CI now produces both signed direct APK and Play Store .aab bundle"
+    "Android 14+ broadcast receiver safety flags & expanded Data Safety overview",
+    "Play Store vs direct APK update routing via -PenableDirectUpdate",
+    "New LauncherUtilitySheets, simplified theme modes & improved App Drawer/Home UX",
+    "Permanent package ID com.codezmr.zmrix & hosted Privacy Policy"
   ],
   "mandatory": false
 }
